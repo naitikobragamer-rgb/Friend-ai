@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101322" />
+  <title>Friend AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">🤖</span><div><h1>Friend AI</h1><p>Your friendly AI companion</p></div></div>
+      <span class="status"><i></i> Demo mode</span>
+    </header>
+    <section class="welcome">
+      <div class="avatar" aria-hidden="true">😊</div>
+      <p class="eyebrow">YOUR AI COMPANION</p>
+      <h2>Hey! I'm here to chat.</h2>
+      <p class="intro">Ask me something, share an idea, or just say hello.</p>
+    </section>
+    <section id="chat" class="chat" aria-live="polite">
+      <article class="message bot"><span class="bubble-avatar">😊</span><div class="bubble">Hi! I'm Friend AI. What would you like to talk about?</div></article>
+    </section>
+    <div class="suggestions">
+      <button type="button" data-prompt="Help me make a study plan">📚 Study plan</button>
+      <button type="button" data-prompt="Tell me something interesting">✨ Something interesting</button>
+      <button type="button" data-prompt="I want to practise English">🗣️ Practise English</button>
+    </div>
+    <form id="chat-form" class="composer">
+      <input id="message-input" type="text" placeholder="Message Friend AI..." autocomplete="off" maxlength="2000" aria-label="Write a message" />
+      <button type="submit" aria-label="Send message">➤</button>
+    </form>
+    <p class="disclaimer">Starter demo · Replies are local examples, not live AI yet.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
