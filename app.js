@@ -45,15 +45,19 @@ function setMode(mode){
 function addMessage(role,content){
   const item={role,content,at:Date.now()};history.push(item);history=history.slice(-60);saveHistory();renderMessage(item);welcome.classList.add("hidden");chatArea.scrollTop=chatArea.scrollHeight;
 }
-function localReply(text){
+function localReply(text, mode){
   const t=text.toLowerCase();
-  if(/^(hi|hello|hey|hii|namaste|नमस्ते)/i.test(t))return "Hey! 😊 What would you like to talk about today?";
+  if(/^(hi|hello|hey|hii|namaste|नमस्ते)/i.test(t))return "Hey! 😊 Welcome to Friend AI. I am currently in Offline Demo mode. Choose a tool from the menu and I will guide you with ready-to-use practice steps.";
+  if(mode==="creator")return "🎬 CREATOR STUDIO — OFFLINE TEMPLATE\n\nTopic: "+text+"\n\nHOOK (first 3 seconds): “Most people overlook this one thing…”\n\nSCRIPT (30 seconds):\n1. Opening: State the problem in one clear sentence.\n2. Main point: Share 2 useful facts or steps.\n3. Example: Show a simple real-life example.\n4. Ending: Ask viewers what they think.\n\nSHOT LIST: Record a close-up opening, 2 supporting clips, then a clear ending shot.\n\nCAPTION: A simple idea worth remembering. Save this for later.\n\nTITLE IDEA: "+text+" — explained simply\n\nThis is a reusable template, not a generated factual script. Check facts and use media you have permission to use.";
+  if(mode==="study")return "📚 STUDY HELPER — OFFLINE MODE\n\nLet's study this in 4 steps:\n1. Write the exact definition in your own words.\n2. Learn one simple example.\n3. Practise one textbook question.\n4. Explain the idea without looking at your notes.\n\nSend the chapter name and exact question to use the study prompts. Offline mode cannot research or solve every new question automatically.";
+  if(mode==="english")return "🌍 ENGLISH PRACTICE — OFFLINE MODE\n\nTry this: write 3 short sentences about your day.\nExample: “I woke up early. I studied science. I played outside.”\n\nUseful pattern: Subject + verb + object.\nSend your sentences and I can give a basic practice tip, but detailed automatic correction needs the live AI connection.";
+  if(mode==="confidence")return "🗣️ CONVERSATION COACH — OFFLINE MODE\n\nTry this simple pattern:\n1. Start naturally: “Hey, how was your day?”\n2. Listen carefully to the answer.\n3. Ask one related follow-up: “What did you like most?”\n4. Share a little about yourself too.\n\nKeep it respectful and genuine. You do not need to impress everyone.";
   if(/conversation|baat|talk|friend|someone|start a/i.test(t))return "Try this simple pattern: 1) Start with something you both notice. 2) Ask an open question. 3) Listen to the answer and ask one natural follow-up. For example: “Hey, how did you find today's class?” Keep it genuine—there's no need to impress anyone.";
-  if(/english|speak|grammar|vocab/i.test(t))return "Let's practise one small step at a time. Write a short sentence about what you did today. I'll help you make it sound natural.";
-  if(/study|math|science|homework|school/i.test(t))return "Let's break it into small steps. Tell me the subject and exact topic, and we'll start with a simple explanation followed by one practice question.";
+  if(/english|speak|grammar|vocab/i.test(t))return "Let's practise one small step at a time. Write a short sentence about what you did today. I'll help you practise basic English patterns.";
+  if(/study|math|science|homework|school/i.test(t))return "Let's break it into small steps. Tell me the subject and exact topic, and we'll start with a simple study method followed by a practice question.";
   if(/sad|stress|worried|tension|lonely/i.test(t))return "That sounds like a lot to carry. If it helps, tell me what happened and we can organise your thoughts. It can also help to talk with a trusted person in your life.";
   if(/joke|funny/i.test(t))return "Why did the notebook look confident? It had all its notes together. 😄";
-  return "I can help you think this through. The live AI service isn't connected in this deployment yet, so this is a simple offline reply. You can still use the conversation coach, English practice, and study prompts.";
+  return "I can help with simple built-in guides, practice patterns and templates. The live AI service is not connected, so I cannot generate a fresh intelligent answer to every question in Offline Demo mode. You can still use the Conversation Coach, English Practice, Study Helper and Creator Studio templates.";
 }
 async function getReply(){
   const recent=history.slice(-14).map(m=>({role:m.role,content:m.content}));
@@ -65,7 +69,7 @@ async function getReply(){
 async function sendMessage(value){
   const text=value.trim();if(!text||busy)return;addMessage("user",text);input.value="";resizeInput();busy=true;$("#send-button")?.setAttribute("disabled","");form.querySelector("button").disabled=true;typing.classList.remove("hidden");
   try{const reply=await getReply();addMessage("assistant",reply)}
-  catch{addMessage("assistant",localReply(text))}
+  catch{addMessage("assistant",localReply(text,currentMode))}
   finally{busy=false;form.querySelector("button").disabled=false;typing.classList.add("hidden");input.focus()}
 }
 form.addEventListener("submit",e=>{e.preventDefault();sendMessage(input.value)});
