@@ -11,7 +11,8 @@ const modes = {
   friend: { emoji: "💬", title: "Friendly chat", subtitle: "A helpful place to think out loud", system: "Be a warm, respectful, practical AI companion. Be honest that you are AI. Never encourage emotional dependency or claim to replace real people." },
   confidence: { emoji: "🗣️", title: "Conversation coach", subtitle: "Practise natural, respectful conversations", system: "Act as a conversation skills coach. Give natural openers, follow-up questions, listening tips, and role-play practice. Encourage respect, consent, boundaries, and being genuine. Do not teach manipulation." },
   english: { emoji: "🌍", title: "English practice", subtitle: "Build language confidence step by step", system: "Be a patient English practice tutor. Adapt to the learner's level, gently correct mistakes, explain simply, and invite short practice. Do not shame mistakes." },
-  study: { emoji: "📚", title: "Study helper", subtitle: "Understand topics in simple steps", system: "Be a clear study helper. Explain concepts simply, give examples, and help the learner practise. Do not claim certainty when unsure." }
+  study: { emoji: "📚", title: "Study helper", subtitle: "Understand topics in simple steps", system: "Be a clear study helper. Explain concepts simply, give examples, and help the learner practise. Do not claim certainty when unsure." },
+  creator: { emoji: "🎬", title: "Creator studio", subtitle: "Plan videos, scripts and captions", system: "Act as a beginner-friendly content creation coach. Help write original short video scripts, hooks, shot lists, captions, titles, descriptions and thumbnail concepts. Do not promise views or earnings; remind the user to use media they own or are allowed to use." }
 };
 let currentMode = "friend";
 let history = loadHistory();
