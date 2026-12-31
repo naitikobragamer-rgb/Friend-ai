@@ -1,38 +1,65 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101322" />
-  <title>Friend AI</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111426"><meta name="description" content="Friend AI — a helpful AI companion for conversation practice, learning and everyday questions.">
+  <title>Friend AI — Your AI Companion</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app">
-    <header class="topbar">
-      <div class="brand"><span class="brand-icon">🤖</span><div><h1>Friend AI</h1><p>Your friendly AI companion</p></div></div>
-      <span class="status"><i></i> Demo mode</span>
-    </header>
-    <section class="welcome">
-      <div class="avatar" aria-hidden="true">😊</div>
-      <p class="eyebrow">YOUR AI COMPANION</p>
-      <h2>Hey! I'm here to chat.</h2>
-      <p class="intro">Ask me something, share an idea, or just say hello.</p>
-    </section>
-    <section id="chat" class="chat" aria-live="polite">
-      <article class="message bot"><span class="bubble-avatar">😊</span><div class="bubble">Hi! I'm Friend AI. What would you like to talk about?</div></article>
-    </section>
-    <div class="suggestions">
-      <button type="button" data-prompt="Help me make a study plan">📚 Study plan</button>
-      <button type="button" data-prompt="Tell me something interesting">✨ Something interesting</button>
-      <button type="button" data-prompt="I want to practise English">🗣️ Practise English</button>
-    </div>
-    <form id="chat-form" class="composer">
-      <input id="message-input" type="text" placeholder="Message Friend AI..." autocomplete="off" maxlength="2000" aria-label="Write a message" />
-      <button type="submit" aria-label="Send message">➤</button>
-    </form>
-    <p class="disclaimer">Starter demo · Replies are local examples, not live AI yet.</p>
-  </main>
-  <script src="app.js"></script>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><span class="logo">🤖</span><div><b>Friend AI</b><small>Your AI companion</small></div></div>
+      <button class="new-chat" id="new-chat">＋ <span>New chat</span></button>
+      <div class="side-label">YOUR SPACE</div>
+      <button class="side-link active" data-mode="friend">💬 <span>Friendly chat</span></button>
+      <button class="side-link" data-mode="confidence">🗣️ <span>Conversation coach</span></button>
+      <button class="side-link" data-mode="english">🌍 <span>English practice</span></button>
+      <button class="side-link" data-mode="study">📚 <span>Study helper</span></button>
+      <div class="sidebar-bottom">
+        <div class="privacy-note">🔒 Chats stay in this browser unless you send them to the AI service.</div>
+        <button class="side-link" id="settings-open">⚙️ <span>Settings</span></button>
+        <a class="side-link repo-link" href="https://github.com/naitikobragamer-rgb/Friend-ai" target="_blank" rel="noopener">⌘ <span>Project on GitHub ↗</span></a>
+      </div>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Open menu">☰</button>
+        <div class="current-mode"><span class="mode-emoji" id="mode-emoji">💬</span><div><b id="mode-title">Friendly chat</b><small id="mode-subtitle">A helpful place to think out loud</small></div></div>
+        <div class="top-actions"><span class="connection-pill" id="connection-status"><i></i> Checking AI</span><button class="icon-button" id="settings-top" aria-label="Settings">⚙</button></div>
+      </header>
+      <section class="welcome" id="welcome">
+        <div class="hero-avatar" id="hero-avatar">😊</div>
+        <p class="eyebrow">MEET YOUR AI COMPANION</p>
+        <h1>Hey! What’s on your mind?</h1>
+        <p class="welcome-copy">Talk things through, practise conversations, learn something new, or ask for help.</p>
+        <div class="prompt-grid">
+          <button class="prompt-card" data-prompt="I want to start a friendly conversation with someone. Give me a few natural openers."><span>🗣️</span><b>Start a conversation</b><small>Find natural words to say</small></button>
+          <button class="prompt-card" data-prompt="Help me practise speaking English. Start with an easy everyday topic."><span>🌍</span><b>Practise English</b><small>Build confidence step by step</small></button>
+          <button class="prompt-card" data-prompt="Help me understand a difficult topic in simple words."><span>📚</span><b>Learn something</b><small>Make a topic easier</small></button>
+          <button class="prompt-card" data-prompt="I have something on my mind. Help me organise my thoughts."><span>💡</span><b>Think out loud</b><small>Sort through an idea</small></button>
+        </div>
+      </section>
+      <section class="chat-area" id="chat-area" aria-label="Conversation" aria-live="polite"></section>
+      <div class="typing hidden" id="typing"><span></span><span></span><span></span><small>Friend AI is thinking…</small></div>
+      <footer class="composer-wrap">
+        <form class="composer" id="chat-form">
+          <textarea id="message-input" rows="1" maxlength="4000" placeholder="Message Friend AI…" aria-label="Your message"></textarea>
+          <button class="send-button" type="submit" aria-label="Send message">➤</button>
+        </form>
+        <div class="composer-meta"><span>Be kind to yourself. Take your time.</span><span><kbd>Enter</kbd> to send · <kbd>Shift + Enter</kbd> for new line</span></div>
+      </footer>
+      <div class="mobile-overlay" id="mobile-overlay"></div>
+    </main>
+  </div>
+  <dialog id="settings-dialog" class="settings-dialog">
+    <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">PERSONALISE</p><h2>Settings</h2></div><button class="icon-button" aria-label="Close settings">✕</button></div></form>
+    <label class="setting-row"><span><b>Reply language</b><small>Choose how Friend AI replies</small></span><select id="language-setting"><option value="auto">Match my message</option><option value="en">English</option><option value="hi">Hindi</option><option value="hinglish">Hinglish</option></select></label>
+    <label class="setting-row"><span><b>Appearance</b><small>Comfortable display</small></span><select id="theme-setting"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></label>
+    <label class="setting-row"><span><b>AI service</b><small>Cloud AI works when deployed with its AI binding</small></span><span class="service-state" id="service-state">Checking…</span></label>
+    <div class="settings-actions"><button class="danger-button" id="clear-history" type="button">Clear chat history</button><button class="primary-button" id="install-app" type="button" hidden>Install app</button></div>
+    <p class="fine-print">Friend AI is software, not a person or a replacement for trusted people. Avoid sharing passwords, private addresses, or other sensitive information.</p>
+  </dialog>
+  <script src="app.js" defer></script>
 </body>
 </html>
