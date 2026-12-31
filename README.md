@@ -4,7 +4,8 @@ A mobile-friendly AI companion starter with an emoji avatar, conversation coachi
 
 ## Included now
 - Responsive mobile and desktop interface
-- Friendly chat, conversation coach, English practice, and study helper modes
+- Friendly chat, conversation coach, English practice, study helper, and Creator Studio modes
+- Shortcuts to external creator tools such as Canva, Clipchamp, and CapCut; each service has its own free/paid limits
 - Hindi, Hinglish, English, and auto language settings
 - Local chat history with a clear-history control
 - Offline demo replies when the AI service is not configured
@@ -13,6 +14,9 @@ A mobile-friendly AI companion starter with an emoji avatar, conversation coachi
 
 ## Run the demo
 Open `index.html` in a browser or use a static web host. The offline demo works without an API key. For the hosted AI endpoint, deploy this project to Cloudflare Pages and configure the AI binding below.
+
+## Creator tools
+Creator Studio can draft original video hooks, scripts, shot lists, captions, titles, descriptions, and thumbnail concepts. The sidebar links to external editing services; these are not bundled into Friend AI and their free features, account rules, and pricing are controlled by each provider.
 
 ## Enable hosted AI (optional)
 1. Create a Cloudflare account and a Pages project connected to this GitHub repository.
