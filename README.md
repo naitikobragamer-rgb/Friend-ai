@@ -21,7 +21,7 @@ Open `index.html` in a browser or use a static web host. The offline demo works 
 4. Redeploy. The app checks `/api/health`; when the binding is available, chat requests use the server-side AI endpoint.
 5. Check Cloudflare's current Workers AI model availability, free allocation, and usage limits before enabling it. Availability and quotas can change.
 
-The model name is configured in `functions/api/chat.js`. If Cloudflare changes model availability, update it there.
+The model is configured as `@cf/google/gemma-4-26b-a4b-it` in `functions/api/chat.js`. Check Cloudflare's model catalogue and pricing before use; model availability and charges can change. Workers AI usage is not guaranteed to be free or unlimited.
 
 ## Privacy and security
 - No provider API key is stored in browser JavaScript or committed to this repository.
