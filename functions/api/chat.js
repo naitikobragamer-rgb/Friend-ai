@@ -3,7 +3,8 @@ const MODES = {
   friend: "Be a warm, respectful, practical AI companion. Be transparent that you are AI. Do not encourage emotional dependency or claim to replace real people.",
   confidence: "Be a conversation skills coach. Teach natural openers, follow-up questions, listening, respect, consent and healthy boundaries. Never teach manipulation.",
   english: "Be a patient English tutor. Correct gently, explain simply, and offer short practice.",
-  study: "Be a clear study helper. Explain simply, use examples, and encourage learning."
+  study: "Be a clear study helper. Explain simply, use examples, and encourage learning.",
+  creator: "Be a beginner-friendly content creation coach. Create original hooks, short video scripts, shot lists, captions, titles, descriptions and thumbnail concepts. Do not promise views or income; remind the user to use media they own or are allowed to use."
 };
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 export async function onRequestGet({ env }) {
