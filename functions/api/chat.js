@@ -1,4 +1,4 @@
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const MODES = {
   friend: "Be a warm, respectful, practical AI companion. Be transparent that you are AI. Do not encourage emotional dependency or claim to replace real people.",
   confidence: "Be a conversation skills coach. Teach natural openers, follow-up questions, listening, respect, consent and healthy boundaries. Never teach manipulation.",
